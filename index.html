@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ClinicOS for Professional Services - Demo</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}</style>
+</head>
+<body class="bg-slate-50 min-h-screen">
+
+<header style="background:#232A55" class="text-white px-4 pt-4 pb-3 shadow-md">
+  <div class="max-w-6xl mx-auto">
+    <div class="flex justify-between items-center mb-3">
+      <div>
+        <p class="text-xs uppercase tracking-widest font-semibold" style="color:#a8b4d8">Meridian Consulting</p>
+        <p class="text-base font-bold text-white leading-tight">Lazy<span style="color:#ff7300">Magnet</span> <span style="color:#a8b4d8;font-weight:400">GrowthOS</span></p>
+      </div>
+      <span class="text-xs px-2 py-1 rounded" style="background:rgba(255,115,0,0.2);color:#ff9a40">Demo</span>
+    </div>
+    <nav class="flex gap-2 flex-wrap text-sm">
+      <a href="#funnel" class="px-3 py-1.5 rounded-lg font-medium" style="background:#ff7300;color:#fff">Funnel</a>
+      <a href="#marketing" class="px-3 py-1.5 rounded-lg font-medium" style="background:rgba(255,255,255,0.12);color:#d0d8f0">Marketing</a>
+      <a href="#conversations" class="px-3 py-1.5 rounded-lg font-medium" style="background:rgba(255,255,255,0.12);color:#d0d8f0">Conversations</a>
+      <a href="#clients" class="px-3 py-1.5 rounded-lg font-medium" style="background:rgba(255,255,255,0.12);color:#d0d8f0">Clients</a>
+    </nav>
+  </div>
+</header>
+
+<main class="max-w-6xl mx-auto px-4 py-5 space-y-5">
+
+  <!-- Headline KPIs -->
+  <section class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+    <div class="bg-white rounded-xl border border-slate-200 p-4">
+      <p class="text-[11px] uppercase tracking-wide text-slate-500 font-semibold">Pipeline value</p>
+      <p class="text-2xl font-bold text-slate-900 mt-1">$284k</p>
+      <p class="text-xs mt-1" style="color:#059669">+18% vs last month</p>
+    </div>
+    <div class="bg-white rounded-xl border border-slate-200 p-4">
+      <p class="text-[11px] uppercase tracking-wide text-slate-500 font-semibold">Close rate</p>
+      <p class="text-2xl font-bold" style="color:#ff7300">34%</p>
+      <p class="text-xs text-slate-400 mt-1">Proposal to won</p>
+    </div>
+    <div class="bg-white rounded-xl border border-slate-200 p-4">
+      <p class="text-[11px] uppercase tracking-wide text-slate-500 font-semibold">New leads (month)</p>
+      <p class="text-2xl font-bold text-slate-900 mt-1">47</p>
+      <p class="text-xs mt-1" style="color:#059669">12 AI-booked calls</p>
+    </div>
+    <div class="bg-white rounded-xl border border-slate-200 p-4">
+      <p class="text-[11px] uppercase tracking-wide text-slate-500 font-semibold">Avg response time</p>
+      <p class="text-2xl font-bold" style="color:#232A55">28s</p>
+      <p class="text-xs text-slate-400 mt-1">To first reply</p>
+    </div>
+  </section>
+
+  <!-- Funnel -->
+  <section id="funnel" class="bg-white rounded-xl border border-slate-200 p-5">
+    <h2 class="font-semibold text-slate-900 mb-4">Sales funnel - last 30 days</h2>
+    <div class="space-y-2">
+      <div class="flex items-center gap-3">
+        <div class="w-28 text-right text-sm font-medium text-slate-700">New leads</div>
+        <div class="flex-1 bg-slate-100 rounded-full h-8 overflow-hidden">
+          <div class="h-full rounded-full flex items-center px-3 text-white text-sm font-medium" style="width:100%;background:#232A55">47</div>
+        </div>
+        <div class="w-16 text-xs text-slate-400">100%</div>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="w-28 text-right text-sm font-medium text-slate-700">Discovery booked</div>
+        <div class="flex-1 bg-slate-100 rounded-full h-8 overflow-hidden">
+          <div class="h-full rounded-full flex items-center px-3 text-white text-sm font-medium" style="width:72%;background:#3b4f8a">34</div>
+        </div>
+        <div class="w-16 text-xs" style="color:#059669">72% &uarr;</div>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="w-28 text-right text-sm font-medium text-slate-700">Discovery done</div>
+        <div class="flex-1 bg-slate-100 rounded-full h-8 overflow-hidden">
+          <div class="h-full rounded-full flex items-center px-3 text-white text-sm font-medium" style="width:55%;background:#5568a3">26</div>
+        </div>
+        <div class="w-16 text-xs text-slate-400">55%</div>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="w-28 text-right text-sm font-medium text-slate-700">Proposal sent</div>
+        <div class="flex-1 bg-slate-100 rounded-full h-8 overflow-hidden">
+          <div class="h-full rounded-full flex items-center px-3 text-white text-sm font-medium" style="width:38%;background:#7c8ec4">18</div>
+        </div>
+        <div class="w-16 text-xs text-slate-400">38%</div>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="w-28 text-right text-sm font-medium text-slate-700">Won</div>
+        <div class="flex-1 bg-slate-100 rounded-full h-8 overflow-hidden">
+          <div class="h-full rounded-full flex items-center px-3 text-white text-sm font-medium" style="width:13%;background:#ff7300">6</div>
+        </div>
+        <div class="w-16 text-xs" style="color:#ff7300">34% close</div>
+      </div>
+    </div>
+    <div class="mt-4 grid grid-cols-3 gap-3 text-center">
+      <div class="bg-slate-50 rounded-lg py-3">
+        <p class="text-lg font-bold text-slate-900">$47k</p>
+        <p class="text-xs text-slate-500">Avg deal size</p>
+      </div>
+      <div class="bg-slate-50 rounded-lg py-3">
+        <p class="text-lg font-bold text-slate-900">18 days</p>
+        <p class="text-xs text-slate-500">Avg sales cycle</p>
+      </div>
+      <div class="bg-slate-50 rounded-lg py-3">
+        <p class="text-lg font-bold" style="color:#ff7300">$284k</p>
+        <p class="text-xs text-slate-500">Active pipeline</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marketing - Lead sources -->
+  <section id="marketing" class="bg-white rounded-xl border border-slate-200 p-5">
+    <h2 class="font-semibold text-slate-900 mb-4">Marketing - lead sources this month</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div>
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-sm text-slate-700">Referral</span>
+            <span class="text-sm font-semibold text-slate-900">19 leads (40%)</span>
+          </div>
+          <div class="h-2 bg-slate-100 rounded-full"><div class="h-2 rounded-full" style="width:40%;background:#059669"></div></div>
+          <div class="flex items-center justify-between">
+            <span class="text-sm text-slate-700">Paid (Meta + Google)</span>
+            <span class="text-sm font-semibold text-slate-900">14 leads (30%)</span>
+          </div>
+          <div class="h-2 bg-slate-100 rounded-full"><div class="h-2 rounded-full" style="width:30%;background:#ff7300"></div></div>
+          <div class="flex items-center justify-between">
+            <span class="text-sm text-slate-700">LinkedIn organic</span>
+            <span class="text-sm font-semibold text-slate-900">9 leads (19%)</span>
+          </div>
+          <div class="h-2 bg-slate-100 rounded-full"><div class="h-2 rounded-full" style="width:19%;background:#0284c7"></div></div>
+          <div class="flex items-center justify-between">
+            <span class="text-sm text-slate-700">Website (SEO)</span>
+            <span class="text-sm font-semibold text-slate-900">5 leads (11%)</span>
+          </div>
+          <div class="h-2 bg-slate-100 rounded-full"><div class="h-2 rounded-full" style="width:11%;background:#7c3aed"></div></div>
+        </div>
+        <div class="mt-4 bg-amber-50 border border-amber-200 rounded-lg px-4 py-3">
+          <p class="text-sm font-medium text-amber-900">Referral close rate: 61%</p>
+          <p class="text-xs text-amber-700 mt-0.5">Paid ads: 18%. Referrals still the strongest channel.</p>
+        </div>
+      </div>
+      <div class="h-52"><canvas id="c-sources"></canvas></div>
+    </div>
+  </section>
+
+  <!-- Revenue trend -->
+  <section class="bg-white rounded-xl border border-slate-200 p-5">
+    <h2 class="font-semibold text-slate-900 mb-4">Revenue - 12 weeks</h2>
+    <div class="h-52"><canvas id="c-revenue"></canvas></div>
+  </section>
+
+  <!-- Conversations (needs response) -->
+  <section id="conversations" class="bg-white rounded-xl border border-slate-200 p-5">
+    <div class="flex items-center justify-between mb-3">
+      <h2 class="font-semibold text-slate-900">Conversations needing response</h2>
+      <span class="bg-rose-100 text-rose-700 text-xs font-semibold px-2 py-1 rounded-full">4 waiting</span>
+    </div>
+    <div class="space-y-2 text-sm">
+      <div class="flex items-center justify-between bg-rose-50 border border-rose-200 rounded-lg px-4 py-2.5">
+        <div>
+          <span class="font-medium text-slate-900">Tom Nguyen (CFO, Axiom Group)</span>
+          <span class="text-slate-500 text-xs ml-2">LinkedIn &middot; 47 mins ago</span>
+          <p class="text-xs text-slate-600 mt-0.5">"Interested in your transformation program. What does the timeline look like?"</p>
+        </div>
+        <button class="ml-4 px-3 py-1.5 rounded-lg text-white text-xs font-medium shrink-0" style="background:#ff7300">Reply</button>
+      </div>
+      <div class="flex items-center justify-between bg-rose-50 border border-rose-200 rounded-lg px-4 py-2.5">
+        <div>
+          <span class="font-medium text-slate-900">Rachel Osei (CEO, Bright Matter)</span>
+          <span class="text-slate-500 text-xs ml-2">Email &middot; 2 hours ago</span>
+          <p class="text-xs text-slate-600 mt-0.5">Reply to your proposal email asking about payment terms</p>
+        </div>
+        <button class="ml-4 px-3 py-1.5 rounded-lg text-white text-xs font-medium shrink-0" style="background:#ff7300">Reply</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Active clients -->
+  <section id="clients" class="bg-white rounded-xl border border-slate-200 p-5">
+    <h2 class="font-semibold text-slate-900 mb-4">Active clients - health check</h2>
+    <div class="space-y-2 text-sm">
+      <div class="flex items-center justify-between py-2 border-b border-slate-100">
+        <span class="font-medium text-slate-900 w-40">Axiom Group</span>
+        <span class="text-slate-500">Month 3 of 6</span>
+        <span class="text-emerald-600 font-medium">On track</span>
+        <span class="text-slate-400 text-xs">Renewal: Aug 2026</span>
+      </div>
+      <div class="flex items-center justify-between py-2 border-b border-slate-100">
+        <span class="font-medium text-slate-900 w-40">Pinnacle Advisory</span>
+        <span class="text-slate-500">Month 5 of 6</span>
+        <span class="text-amber-600 font-medium">Check in</span>
+        <span class="text-slate-400 text-xs">Renewal: Jun 2026</span>
+      </div>
+      <div class="flex items-center justify-between py-2 border-b border-slate-100">
+        <span class="font-medium text-slate-900 w-40">Bright Matter</span>
+        <span class="text-slate-500">Month 1 of 12</span>
+        <span class="text-emerald-600 font-medium">On track</span>
+        <span class="text-slate-400 text-xs">Renewal: May 2027</span>
+      </div>
+      <div class="flex items-center justify-between py-2">
+        <span class="font-medium text-slate-900 w-40">North Ridge Partners</span>
+        <span class="text-slate-500">Month 6 of 6</span>
+        <span class="text-rose-600 font-medium">Renewal needed</span>
+        <span class="text-rose-600 text-xs font-semibold">Expires in 14 days</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="bg-slate-100 rounded-xl border border-slate-200 p-4 text-center text-sm text-slate-500">
+    <p class="font-semibold text-slate-700 mb-1">This is a demo for a professional services firm</p>
+    <p>The same ClinicOS platform adapts to any service business. For your own data, contact <span style="color:#ff7300">LazyMagnet</span>.</p>
+  </div>
+
+</main>
+
+<footer class="text-center text-xs text-slate-500 py-6 px-4">
+  <p>Lazy<span style="color:#ff7300">Magnet</span> GrowthOS &middot; For professional services</p>
+</footer>
+
+<script>
+new Chart(document.getElementById('c-sources'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Referral','Paid ads','LinkedIn','Website'],
+    datasets: [{data:[40,30,19,11],backgroundColor:['#059669','#ff7300','#0284c7','#7c3aed'],borderWidth:0}]
+  },
+  options: {responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{boxWidth:10,font:{size:11}}}},cutout:'65%'}
+});
+
+const weeks=['02 Mar','09 Mar','16 Mar','23 Mar','30 Mar','06 Apr','13 Apr','20 Apr','27 Apr','04 May','11 May','18 May'];
+const won=[32,28,45,38,62,41,55,48,71,38,66,52];
+const pipeline=[180,195,210,224,248,231,258,265,271,278,281,284];
+new Chart(document.getElementById('c-revenue'), {
+  type: 'bar',
+  data: {
+    labels: weeks,
+    datasets: [
+      {label:'Won revenue ($k)',data:won,backgroundColor:'#ff730080',borderColor:'#ff7300',borderWidth:1,borderRadius:4},
+      {label:'Pipeline ($k)',data:pipeline,type:'line',borderColor:'#232A55',borderWidth:2,tension:0.3,pointRadius:2,yAxisID:'y2'}
+    ]
+  },
+  options: {
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:9}}}},
+    scales:{
+      y:{beginAtZero:true,ticks:{font:{size:9},callback:v=>'$'+v+'k'},grid:{display:false}},
+      y2:{position:'right',beginAtZero:true,ticks:{font:{size:9},callback:v=>'$'+v+'k'},grid:{display:false}},
+      x:{grid:{display:false},ticks:{font:{size:9},maxRotation:0,autoSkip:true,maxTicksLimit:6}}
+    }
+  }
+});
+</script>
+</body>
+</html>
